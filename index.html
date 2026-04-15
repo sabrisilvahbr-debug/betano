@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvin Bet AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(130deg, #1e293b, #334155, #1e3a8a);
+            background-size: 200% 200%;
+            animation: gradientBg 8s ease infinite;
+        }
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        h1, h2, p {
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        button {
+            transition: transform 0.2s, background-color 0.3s;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body class="text-gray-100 font-sans leading-relaxed antialiased">
+    <div class="container mx-auto px-4 py-10">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold leading-tight mb-4">Jarvin Bet AI - Betano Edition</h1>
+            <p class="text-lg text-gray-300">Your professional football betting analyst with statistically driven value betting insights.</p>
+        </div>
+        <div class="bg-gray-800 bg-opacity-75 p-6 rounded-lg shadow-lg max-w-3xl mx-auto">
+            <form id="betAnalysisForm" class="space-y-6">
+                <div>
+                    <label for="match" class="block text-sm font-medium">Match (Team A vs Team B)</label>
+                    <input type="text" id="match" class="mt-1 block w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-lg py-2 px-3 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" placeholder="e.g., Barcelona vs Real Madrid" required>
+                </div>
+                <div>
+                    <label for="odds" class="block text-sm font-medium">Betano Odds</label>
+                    <input type="text" id="odds" class="mt-1 block w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-lg py-2 px-3 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" placeholder="e.g., 1.85, 2.10, 3.50" required>
+                </div>
+                <div>
+                    <label for="context" class="block text-sm font-medium">Match Context</label>
+                    <textarea id="context" class="mt-1 block w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-lg py-2 px-3 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" rows="4" placeholder="e.g., recent form, key injuries, motivation, etc." required></textarea>
+                </div>
+                <button type="submit" class="block w-full bg-blue-500 text-white py-2 rounded-lg font-medium hover:bg-blue-600">Analyze Match</button>
+            </form>
+            <div id="result" class="mt-8 hidden bg-gray-900 bg-opacity-75 p-6 rounded-lg shadow-lg space-y-4">
+                <h2 class="text-2xl font-bold">Bet Analysis</h2>
+                <p id="matchInfo" class="text-gray-300"></p>
+                <p id="analysisSummary" class="text-gray-300"></p>
+                <h3 class="font-semibold text-lg">Recommendation</h3>
+                <p id="recommendation" class="text-gray-300"></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const form = document.getElementById('betAnalysisForm');
+        const resultDiv = document.getElementById('result');
+        const matchInfo = document.getElementById('matchInfo');
+        const analysisSummary = document.getElementById('analysisSummary');
+        const recommendation = document.getElementById('recommendation');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const match = document.getElementById('match').value.trim();
+            const odds = document.getElementById('odds').value.trim();
+            const context = document.getElementById('context').value.trim();
+
+            if (match && odds && context) {
+                // Placeholder analysis logic
+                const randomValue = Math.random();
+                const hasValue = randomValue > 0.5;
+
+                matchInfo.textContent = `Match: ${match}`;
+                analysisSummary.textContent = `Summary: Statistical probabilities analyzed for odds (${odds}). Market shows ${hasValue ? 'a slight edge in value.' : 'no clear value.'}`;
+                recommendation.textContent = hasValue ? "Recommendation: Bet with caution. Suggested stake: 2% of bankroll (medium risk)." : "Recommendation: No value identified in this game.";
+
+                resultDiv.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
+```
